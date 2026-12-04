@@ -66,4 +66,4 @@ https://mcp.warbleoss.org
 
 Apache 2.0 — see [LICENSE](LICENSE).
 
-Built by [Warble Cloud / ChirpStack LLP](https://warblecloud.com) · Community: [warbleoss.org](https://warbleoss.org)
+Built by [Warblecloud, LLC](https://warblecloud.com) · Community: [warbleoss.org](https://warbleoss.org)
