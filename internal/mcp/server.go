@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/warbletech/heron-ops/internal/config"
-	"github.com/warbletech/heron-ops/internal/k8s"
-	"github.com/warbletech/heron-ops/internal/metrics"
+	"github.com/warbletech/fenward/internal/config"
+	"github.com/warbletech/fenward/internal/k8s"
+	"github.com/warbletech/fenward/internal/metrics"
 )
 
 // Transport names used as the "transport" metric label.
@@ -117,11 +117,11 @@ func (s *Server) httpHandler() http.Handler {
 		}
 		w.Header().Set("Content-Type", "application/json")
 		if err := json.NewEncoder(w).Encode(resp); err != nil {
-			log.Printf("[heron-ops] write HTTP response: %v", err)
+			log.Printf("[fenward] write HTTP response: %v", err)
 		}
 	})
 	mux.HandleFunc("/health", func(w http.ResponseWriter, _ *http.Request) {
-		fmt.Fprint(w, `{"status":"ok","server":"heron-ops"}`)
+		fmt.Fprint(w, `{"status":"ok","server":"fenward"}`)
 	})
 	if s.metrics != nil {
 		mux.Handle("/metrics", s.metrics.Handler())
@@ -179,7 +179,7 @@ func (s *Server) route(ctx context.Context, req Request) Response {
 			ID:      req.ID,
 			Result: InitializeResult{
 				ProtocolVersion: "2024-11-05",
-				ServerInfo:      ServerInfo{Name: "heron-ops", Version: "0.1.0"},
+				ServerInfo:      ServerInfo{Name: "fenward", Version: "0.1.0"},
 				Capabilities: map[string]any{
 					"tools": map[string]any{},
 				},

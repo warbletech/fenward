@@ -12,8 +12,8 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/client-go/kubernetes/fake"
 
-	"github.com/warbletech/heron-ops/internal/config"
-	"github.com/warbletech/heron-ops/internal/k8s"
+	"github.com/warbletech/fenward/internal/config"
+	"github.com/warbletech/fenward/internal/k8s"
 )
 
 func newTestServer(mode config.Mode, objs ...runtime.Object) *Server {
@@ -58,7 +58,7 @@ func TestInitialize(t *testing.T) {
 		t.Fatalf("initialize error: %+v", resp.Error)
 	}
 	res := resp.Result.(InitializeResult)
-	if res.ServerInfo.Name != "heron-ops" || res.ProtocolVersion == "" {
+	if res.ServerInfo.Name != "fenward" || res.ProtocolVersion == "" {
 		t.Fatalf("unexpected initialize result %+v", res)
 	}
 	if string(resp.ID) != "1" {

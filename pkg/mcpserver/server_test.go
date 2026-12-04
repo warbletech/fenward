@@ -9,8 +9,8 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 
-	"github.com/warbletech/heron-ops/internal/config"
-	"github.com/warbletech/heron-ops/internal/mcp"
+	"github.com/warbletech/fenward/internal/config"
+	"github.com/warbletech/fenward/internal/mcp"
 )
 
 const kubeconfig = `apiVersion: v1
@@ -54,7 +54,7 @@ func TestNewWithoutKubeconfigFails(t *testing.T) {
 	}
 }
 
-// IsClusterTool must stay in sync with the tools Heron Ops actually serves,
+// IsClusterTool must stay in sync with the tools Fenward actually serves,
 // otherwise Starling Lite routes calls to the wrong backend.
 func TestIsClusterToolMatchesToolDefs(t *testing.T) {
 	cfg := config.New(writeTmp(t), "", "readwrite")
@@ -66,7 +66,7 @@ func TestIsClusterToolMatchesToolDefs(t *testing.T) {
 	for _, d := range inner.ToolNames() {
 		served[d.Name] = true
 		if !IsClusterTool(d.Name) {
-			t.Errorf("IsClusterTool(%q) = false, but Heron Ops serves it", d.Name)
+			t.Errorf("IsClusterTool(%q) = false, but Fenward serves it", d.Name)
 		}
 	}
 	for _, name := range []string{"scan_manifest", "propose_remediation", ""} {
@@ -97,7 +97,7 @@ func TestMetricsRegisterer(t *testing.T) {
 	if _, isErr := s.CallTool(context.Background(), "delete_pod", map[string]any{"name": "p"}); !isErr {
 		t.Fatal("delete_pod in readonly mode should be refused")
 	}
-	if n := testutil.CollectAndCount(reg, "heron_ops_tool_calls_total"); n != 1 {
+	if n := testutil.CollectAndCount(reg, "fenward_tool_calls_total"); n != 1 {
 		t.Fatalf("tool_calls_total series = %d, want 1", n)
 	}
 	// Registering twice on the same registry is reported, not panicked on.

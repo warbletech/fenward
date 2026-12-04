@@ -132,12 +132,12 @@ func TestHandlerServesPrometheusFormat(t *testing.T) {
 		t.Fatalf("status %d, Content-Type %q", resp.StatusCode, resp.Header.Get("Content-Type"))
 	}
 	for _, want := range []string{
-		"# TYPE heron_ops_tool_calls_total counter",
-		`heron_ops_tool_calls_total{result="success",tool="list_pods"} 1`,
-		"# TYPE heron_ops_tool_call_duration_seconds histogram",
-		`heron_ops_rpc_requests_total{method="tools/call",result="success",transport="stdio"} 1`,
-		`heron_ops_k8s_api_requests_total{resource="pods",result="success",verb="list"} 1`,
-		`heron_ops_build_info{mode="readonly",version="1.2.3"} 1`,
+		"# TYPE fenward_tool_calls_total counter",
+		`fenward_tool_calls_total{result="success",tool="list_pods"} 1`,
+		"# TYPE fenward_tool_call_duration_seconds histogram",
+		`fenward_rpc_requests_total{method="tools/call",result="success",transport="stdio"} 1`,
+		`fenward_k8s_api_requests_total{resource="pods",result="success",verb="list"} 1`,
+		`fenward_build_info{mode="readonly",version="1.2.3"} 1`,
 		"go_goroutines",
 	} {
 		if !strings.Contains(string(b), want) {
@@ -186,7 +186,7 @@ func TestListenAndServe(t *testing.T) {
 		if err == nil {
 			b, _ := io.ReadAll(resp.Body)
 			resp.Body.Close()
-			if !strings.Contains(string(b), "heron_ops_build_info") {
+			if !strings.Contains(string(b), "fenward_build_info") {
 				t.Fatalf("standalone /metrics body: %s", b)
 			}
 			return
@@ -199,7 +199,7 @@ func TestListenAndServe(t *testing.T) {
 }
 
 // metricRef matches metric names referenced in PromQL or Markdown.
-var metricRef = regexp.MustCompile(`\b(?:heron_ops|go|process)_[a-z0-9_]+`)
+var metricRef = regexp.MustCompile(`\b(?:fenward|go|process)_[a-z0-9_]+`)
 
 // baseName strips histogram series suffixes.
 func baseName(n string) string {
@@ -212,7 +212,7 @@ func baseName(n string) string {
 }
 
 func TestGrafanaDashboard(t *testing.T) {
-	raw, err := os.ReadFile("../../deploy/grafana/heron-ops-dashboard.json")
+	raw, err := os.ReadFile("../../deploy/grafana/fenward-dashboard.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -280,7 +280,7 @@ func TestGrafanaDashboard(t *testing.T) {
 			for _, n := range refs {
 				used[baseName(n)] = true
 				if !have[baseName(n)] {
-					t.Errorf("panel %q queries %s, which heron-ops does not export", p.Title, n)
+					t.Errorf("panel %q queries %s, which fenward does not export", p.Title, n)
 				}
 			}
 		}

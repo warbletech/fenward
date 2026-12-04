@@ -1,18 +1,18 @@
 # yaml-language-server: $schema=https://goreleaser.com/static/schema.json
-# Release config for heron-ops. CI runs this on v* tags (.github/workflows/release.yml).
+# Release config for fenward. CI runs this on v* tags (.github/workflows/release.yml).
 # Local dry run: goreleaser release --snapshot --clean
 version: 2
 
-project_name: heron-ops
+project_name: fenward
 
 before:
   hooks:
     - go mod tidy
 
 builds:
-  - id: heron-ops
+  - id: fenward
     main: .
-    binary: heron-ops
+    binary: fenward
     env:
       - CGO_ENABLED=0
       - GOWORK=off
@@ -25,8 +25,8 @@ builds:
     mod_timestamp: "{{ .CommitTimestamp }}"
 
 archives:
-  - id: heron-ops
-    ids: [heron-ops]
+  - id: fenward
+    ids: [fenward]
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     formats: [tar.gz]
     format_overrides:
@@ -81,7 +81,7 @@ changelog:
 release:
   github:
     owner: warbletech
-    name: heron-ops
+    name: fenward
   draft: false
   prerelease: auto
   mode: replace

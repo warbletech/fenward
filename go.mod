@@ -1,4 +1,4 @@
-module github.com/warbletech/heron-ops
+module github.com/warbletech/fenward
 
 go 1.25.0
 

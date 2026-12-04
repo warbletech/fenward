@@ -9,10 +9,10 @@ import (
 
 	corev1 "k8s.io/api/core/v1"
 
-	"github.com/warbletech/heron-ops/internal/metrics"
+	"github.com/warbletech/fenward/internal/metrics"
 )
 
-// CallTool is the public entrypoint for embedding SteadyHelm in other MCP facades.
+// CallTool is the public entrypoint for embedding Fenward in other MCP facades.
 func (s *Server) CallTool(ctx context.Context, name string, args map[string]any) ToolCallResult {
 	if args == nil {
 		args = map[string]any{}

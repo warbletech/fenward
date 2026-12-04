@@ -21,8 +21,8 @@ import (
 	metricsv1beta1 "k8s.io/metrics/pkg/apis/metrics/v1beta1"
 	metricsfake "k8s.io/metrics/pkg/client/clientset/versioned/fake"
 
-	"github.com/warbletech/heron-ops/internal/config"
-	"github.com/warbletech/heron-ops/internal/k8s"
+	"github.com/warbletech/fenward/internal/config"
+	"github.com/warbletech/fenward/internal/k8s"
 )
 
 func int32Ptr(v int32) *int32 { return &v }

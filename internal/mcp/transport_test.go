@@ -15,7 +15,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"github.com/warbletech/heron-ops/internal/config"
+	"github.com/warbletech/fenward/internal/config"
 )
 
 // runStdio feeds input to ServeStdio through os.Stdin/os.Stdout pipes and
@@ -106,7 +106,7 @@ func TestServeStdio(t *testing.T) {
 			t.Errorf("response %d id = %s, want %q", i, got[i].ID, id)
 		}
 	}
-	if !strings.Contains(string(got[0].Result), `"heron-ops"`) {
+	if !strings.Contains(string(got[0].Result), `"fenward"`) {
 		t.Errorf("initialize result = %s", got[0].Result)
 	}
 	if !strings.Contains(string(got[1].Result), `"list_pods"`) {
@@ -173,7 +173,7 @@ func TestServeHTTP(t *testing.T) {
 		wantCT     string
 		wantBody   []string
 	}{
-		{"health", http.MethodGet, "/health", "", 200, "", []string{`"status":"ok"`, `"server":"heron-ops"`}},
+		{"health", http.MethodGet, "/health", "", 200, "", []string{`"status":"ok"`, `"server":"fenward"`}},
 		{"GET /mcp rejected", http.MethodGet, "/mcp", "", 405, "", []string{"POST only"}},
 		{"bad JSON", http.MethodPost, "/mcp", "{nope", 400, "", []string{"bad JSON"}},
 		{"initialize", http.MethodPost, "/mcp", `{"jsonrpc":"2.0","id":1,"method":"initialize"}`, 200, "application/json", []string{`"protocolVersion":"2024-11-05"`, `"id":1`}},
