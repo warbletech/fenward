@@ -6,6 +6,8 @@
 ## Now
 
 - Add automated tests (the repository has none yet).
+- Cut a first tagged release.
+- Keep read-only as the safe default for agent clients; document RBAC examples.
 
 ## Open for community input
 
