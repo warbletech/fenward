@@ -62,6 +62,14 @@ Legacy binary name `steadyhelm` remains a symlink during transition.
 Public Starling Lite (includes Heron Ops tools):  
 https://mcp.warbleoss.org
 
+## Foundation
+
+A CNCF Sandbox application covering Heron Ops and ShrikeOps was submitted on 4 December 2026:
+
+https://github.com/cncf/sandbox/issues/561
+
+This is **not** a CNCF project. The TOC has not voted to accept it, and no Contribution Agreement has been signed. Do not describe it as donated, contributed, or hosted by the CNCF.
+
 ## License
 
 Apache 2.0 — see [LICENSE](LICENSE).
