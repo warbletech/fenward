@@ -16,7 +16,7 @@ const (
 	ModeReadWrite Mode = "readwrite"
 )
 
-// Config holds all runtime configuration for SteadyHelm.
+// Config holds all runtime configuration for Fenward.
 type Config struct {
 	Mode       Mode
 	Namespace  string // empty = all namespaces

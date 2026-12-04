@@ -14,8 +14,8 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/client-go/rest"
 
-	"github.com/warbletech/heron-ops/internal/config"
-	"github.com/warbletech/heron-ops/internal/metrics"
+	"github.com/warbletech/fenward/internal/config"
+	"github.com/warbletech/fenward/internal/metrics"
 )
 
 func newMetricsServer(t *testing.T, mode config.Mode, objs ...runtime.Object) (*Server, *prometheus.Registry) {
@@ -144,29 +144,29 @@ func TestToolAndRPCMetrics(t *testing.T) {
 					t.Fatalf("result = %+v, want an error containing %q", resp.Result, tc.wantErr)
 				}
 			}
-			if got := sample(t, reg, "heron_ops_rpc_requests_total", tc.rpc); got != 1 {
+			if got := sample(t, reg, "fenward_rpc_requests_total", tc.rpc); got != 1 {
 				t.Errorf("rpc_requests_total%v = %v, want 1", tc.rpc, got)
 			}
 			rpcDur := map[string]string{"method": tc.rpc["method"], "transport": "stdio"}
-			if got := sample(t, reg, "heron_ops_rpc_request_duration_seconds", rpcDur); got != 1 {
+			if got := sample(t, reg, "fenward_rpc_request_duration_seconds", rpcDur); got != 1 {
 				t.Errorf("rpc duration count%v = %v, want 1", rpcDur, got)
 			}
 			if tc.tool != nil {
-				if got := sample(t, reg, "heron_ops_tool_calls_total", tc.tool); got != 1 {
+				if got := sample(t, reg, "fenward_tool_calls_total", tc.tool); got != 1 {
 					t.Errorf("tool_calls_total%v = %v, want 1", tc.tool, got)
 				}
 				dur := map[string]string{"tool": tc.tool["tool"]}
-				if got := sample(t, reg, "heron_ops_tool_call_duration_seconds", dur); got != 1 {
+				if got := sample(t, reg, "fenward_tool_call_duration_seconds", dur); got != 1 {
 					t.Errorf("tool duration count%v = %v, want 1", dur, got)
 				}
-			} else if n := testutil.CollectAndCount(reg, "heron_ops_tool_calls_total"); n != 0 {
+			} else if n := testutil.CollectAndCount(reg, "fenward_tool_calls_total"); n != 0 {
 				t.Errorf("no tool should have run, got %d tool series", n)
 			}
 			if tc.k8s != nil {
-				if got := sample(t, reg, "heron_ops_k8s_api_requests_total", tc.k8s); got != 1 {
+				if got := sample(t, reg, "fenward_k8s_api_requests_total", tc.k8s); got != 1 {
 					t.Errorf("k8s_api_requests_total%v = %v, want 1", tc.k8s, got)
 				}
-			} else if n := testutil.CollectAndCount(reg, "heron_ops_k8s_api_requests_total"); n != 0 {
+			} else if n := testutil.CollectAndCount(reg, "fenward_k8s_api_requests_total"); n != 0 {
 				t.Errorf("no Kubernetes call expected (readonly guard must stop writes first), got %d series", n)
 			}
 		})
@@ -176,11 +176,11 @@ func TestToolAndRPCMetrics(t *testing.T) {
 func TestCallToolRecordsToolMetrics(t *testing.T) {
 	s, reg := newMetricsServer(t, config.ModeReadOnly)
 	s.CallTool(t.Context(), "list_nodes", nil)
-	if got := sample(t, reg, "heron_ops_tool_calls_total", map[string]string{"tool": "list_nodes", "result": "success"}); got != 1 {
+	if got := sample(t, reg, "fenward_tool_calls_total", map[string]string{"tool": "list_nodes", "result": "success"}); got != 1 {
 		t.Fatalf("CallTool not counted: %v", got)
 	}
 	// Embedded calls bypass JSON-RPC, so no request is recorded.
-	if n := testutil.CollectAndCount(reg, "heron_ops_rpc_requests_total"); n != 0 {
+	if n := testutil.CollectAndCount(reg, "fenward_rpc_requests_total"); n != 0 {
 		t.Fatalf("rpc series = %d, want 0", n)
 	}
 }
@@ -205,7 +205,7 @@ func TestHTTPMetricsEndpoint(t *testing.T) {
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("/metrics status %d", resp.StatusCode)
 	}
-	if want := `heron_ops_rpc_requests_total{method="ping",result="success",transport="http"} 1`; !strings.Contains(string(b), want) {
+	if want := `fenward_rpc_requests_total{method="ping",result="success",transport="http"} 1`; !strings.Contains(string(b), want) {
 		t.Fatalf("/metrics missing %q:\n%s", want, b)
 	}
 }

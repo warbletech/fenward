@@ -1,6 +1,6 @@
 # Governance
 
-This file describes how decisions are made in **heron-ops**. It follows the shared
+This file describes how decisions are made in **fenward**. It follows the shared
 Warble open-community rules in
 [`warbletech/community` GOVERNANCE.md](https://github.com/warbletech/community/blob/main/GOVERNANCE.md)
 (roles, lazy consensus, RFC path) and adds the points below.

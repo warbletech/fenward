@@ -2,7 +2,7 @@
   "annotations": {
     "list": []
   },
-  "description": "Heron Ops MCP server: tool calls, JSON-RPC requests, Kubernetes API calls and process health. Metrics are documented in docs/metrics.md.",
+  "description": "Fenward MCP server: tool calls, JSON-RPC requests, Kubernetes API calls and process health. Metrics are documented in docs/metrics.md.",
   "editable": true,
   "graphTooltip": 1,
   "links": [],
@@ -24,7 +24,7 @@
       "id": 2,
       "type": "stat",
       "title": "Version / mode",
-      "description": "From heron_ops_build_info.",
+      "description": "From fenward_build_info.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -59,7 +59,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (version, mode) (heron_ops_build_info{job=~\"$job\", instance=~\"$instance\"})",
+          "expr": "max by (version, mode) (fenward_build_info{job=~\"$job\", instance=~\"$instance\"})",
           "legendFormat": "{{version}} ({{mode}})",
           "refId": "A"
         }
@@ -104,7 +104,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(heron_ops_rpc_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
+          "expr": "sum(rate(fenward_rpc_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
           "legendFormat": "",
           "refId": "A"
         }
@@ -149,7 +149,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(heron_ops_tool_calls_total{job=~\"$job\", instance=~\"$instance\", result!=\"success\"}[$__rate_interval])) / clamp_min(sum(rate(heron_ops_tool_calls_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])), 1e-9)",
+          "expr": "sum(rate(fenward_tool_calls_total{job=~\"$job\", instance=~\"$instance\", result!=\"success\"}[$__rate_interval])) / clamp_min(sum(rate(fenward_tool_calls_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])), 1e-9)",
           "legendFormat": "",
           "refId": "A"
         }
@@ -194,7 +194,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(heron_ops_k8s_api_requests_total{job=~\"$job\", instance=~\"$instance\", result=\"error\"}[$__rate_interval])) / clamp_min(sum(rate(heron_ops_k8s_api_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])), 1e-9)",
+          "expr": "sum(rate(fenward_k8s_api_requests_total{job=~\"$job\", instance=~\"$instance\", result=\"error\"}[$__rate_interval])) / clamp_min(sum(rate(fenward_k8s_api_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])), 1e-9)",
           "legendFormat": "",
           "refId": "A"
         }
@@ -260,7 +260,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (tool) (rate(heron_ops_tool_calls_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
+          "expr": "sum by (tool) (rate(fenward_tool_calls_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
           "legendFormat": "{{tool}}",
           "refId": "A"
         }
@@ -313,7 +313,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (tool, result) (rate(heron_ops_tool_calls_total{job=~\"$job\", instance=~\"$instance\", result!=\"success\"}[$__rate_interval]))",
+          "expr": "sum by (tool, result) (rate(fenward_tool_calls_total{job=~\"$job\", instance=~\"$instance\", result!=\"success\"}[$__rate_interval]))",
           "legendFormat": "{{tool}} {{result}}",
           "refId": "A"
         }
@@ -366,7 +366,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.95, sum by (le, tool) (rate(heron_ops_tool_call_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.95, sum by (le, tool) (rate(fenward_tool_call_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
           "legendFormat": "{{tool}}",
           "refId": "A"
         }
@@ -419,7 +419,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (tool) (rate(heron_ops_tool_call_duration_seconds_sum{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])) / sum by (tool) (rate(heron_ops_tool_call_duration_seconds_count{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
+          "expr": "sum by (tool) (rate(fenward_tool_call_duration_seconds_sum{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])) / sum by (tool) (rate(fenward_tool_call_duration_seconds_count{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
           "legendFormat": "{{tool}}",
           "refId": "A"
         }
@@ -485,7 +485,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (method, transport) (rate(heron_ops_rpc_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
+          "expr": "sum by (method, transport) (rate(fenward_rpc_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
           "legendFormat": "{{method}} ({{transport}})",
           "refId": "A"
         }
@@ -538,7 +538,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.5, sum by (le) (rate(heron_ops_rpc_request_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.5, sum by (le) (rate(fenward_rpc_request_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
           "legendFormat": "p50",
           "refId": "A"
         },
@@ -547,7 +547,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(heron_ops_rpc_request_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(fenward_rpc_request_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
           "legendFormat": "p95",
           "refId": "B"
         },
@@ -556,7 +556,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(heron_ops_rpc_request_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(fenward_rpc_request_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
           "legendFormat": "p99",
           "refId": "C"
         }
@@ -609,7 +609,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (method, transport) (rate(heron_ops_rpc_requests_total{job=~\"$job\", instance=~\"$instance\", result=\"error\"}[$__rate_interval]))",
+          "expr": "sum by (method, transport) (rate(fenward_rpc_requests_total{job=~\"$job\", instance=~\"$instance\", result=\"error\"}[$__rate_interval]))",
           "legendFormat": "{{method}} ({{transport}})",
           "refId": "A"
         }
@@ -675,7 +675,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (verb, resource) (rate(heron_ops_k8s_api_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
+          "expr": "sum by (verb, resource) (rate(fenward_k8s_api_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
           "legendFormat": "{{verb}} {{resource}}",
           "refId": "A"
         }
@@ -728,7 +728,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (verb, resource) (rate(heron_ops_k8s_api_requests_total{job=~\"$job\", instance=~\"$instance\", result=\"error\"}[$__rate_interval]))",
+          "expr": "sum by (verb, resource) (rate(fenward_k8s_api_requests_total{job=~\"$job\", instance=~\"$instance\", result=\"error\"}[$__rate_interval]))",
           "legendFormat": "{{verb}} {{resource}}",
           "refId": "A"
         }
@@ -781,7 +781,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.95, sum by (le, verb, resource) (rate(heron_ops_k8s_api_request_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.95, sum by (le, verb, resource) (rate(fenward_k8s_api_request_duration_seconds_bucket{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval])))",
           "legendFormat": "{{verb}} {{resource}}",
           "refId": "A"
         }
@@ -963,7 +963,7 @@
   "refresh": "30s",
   "schemaVersion": 39,
   "tags": [
-    "heron-ops",
+    "fenward",
     "mcp",
     "kubernetes"
   ],
@@ -989,10 +989,10 @@
           "uid": "${datasource}"
         },
         "query": {
-          "query": "label_values(heron_ops_build_info, job)",
+          "query": "label_values(fenward_build_info, job)",
           "refId": "job"
         },
-        "definition": "label_values(heron_ops_build_info, job)",
+        "definition": "label_values(fenward_build_info, job)",
         "includeAll": true,
         "multi": true,
         "allValue": ".*",
@@ -1011,10 +1011,10 @@
           "uid": "${datasource}"
         },
         "query": {
-          "query": "label_values(heron_ops_build_info{job=~\"$job\"}, instance)",
+          "query": "label_values(fenward_build_info{job=~\"$job\"}, instance)",
           "refId": "instance"
         },
-        "definition": "label_values(heron_ops_build_info{job=~\"$job\"}, instance)",
+        "definition": "label_values(fenward_build_info{job=~\"$job\"}, instance)",
         "includeAll": true,
         "multi": true,
         "allValue": ".*",
@@ -1032,7 +1032,7 @@
   },
   "timepicker": {},
   "timezone": "",
-  "title": "Heron Ops",
-  "uid": "heron-ops",
+  "title": "Fenward",
+  "uid": "fenward",
   "version": 1
 }

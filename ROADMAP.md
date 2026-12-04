@@ -5,8 +5,7 @@
 
 ## Now
 
-- Add automated tests (the repository has none yet).
-- Cut a first tagged release.
+- Finish the rename from Heron Ops to Fenward (module path, binary, metric prefix) and cut the first release under the new name. Unit tests and CI are in place (merged 4 Dec 2026), and v0.1.0 was cut under the old name.
 - Keep read-only as the safe default for agent clients; document RBAC examples.
 
 ## Open for community input

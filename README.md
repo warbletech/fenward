@@ -1,16 +1,16 @@
-# Heron Ops
+# Fenward
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/warbletech/warble-army/main/brand/heron-ops/heron-ops-logo.jpg" alt="Heron Ops" width="120" />
+  <img src="brand/fenward-icon.svg" alt="Fenward logo: a heron standing in fen water" width="120" />
 </p>
 
-[![ci](https://github.com/warbletech/heron-ops/actions/workflows/ci.yml/badge.svg)](https://github.com/warbletech/heron-ops/actions/workflows/ci.yml)
+[![ci](https://github.com/warbletech/fenward/actions/workflows/ci.yml/badge.svg)](https://github.com/warbletech/fenward/actions/workflows/ci.yml)
 
 **Kubernetes MCP server** for AI agents — live namespaces, pods, logs, events, HPA metrics, gated writes.
 
-> Formerly **SteadyHelm**. Repository: `warbletech/heron-ops`. Part of the [Warble Army](https://github.com/warbletech/warble-army) flock and **[warbleoss.org](https://warbleoss.org)**.
+> **Formerly Heron Ops** (and before that SteadyHelm). The project was renamed to Fenward on 4 December 2026 to avoid a conflict with the Apache Heron name. The repository moved from `warbletech/heron-ops` to `warbletech/fenward`; GitHub redirects the old URLs, but the Go module path, binary, metric prefix and environment variable changed (see [Renamed from Heron Ops](#renamed-from-heron-ops)). Community home: **[warbleoss.org](https://warbleoss.org)**.
 
-Pairs with **[ShrikeOps](https://github.com/warbletech/shrikeops)** (scan) and **Starling Lite** / Starling EX Community Edition.
+Pairs with **[Thornward](https://github.com/warbletech/thornward)** (manifest and Helm scanning, formerly ShrikeOps) and **Starling Lite** / Starling EX Community Edition.
 
 ## Features
 
@@ -38,22 +38,22 @@ See [SECURITY.md](SECURITY.md) for how to report vulnerabilities.
 ## Install
 
 ```bash
-go install github.com/warbletech/heron-ops@latest
+go install github.com/warbletech/fenward@latest
 # or from army:
 git clone --recurse-submodules https://github.com/warbletech/warble-army.git
-cd warble-army && make heron-ops
-./bin/heron-ops --mode=readonly --transport=stdio
+cd warble-army && make fenward
+./bin/fenward --mode=readonly --transport=stdio
 ```
 
-Legacy binary name `steadyhelm` remains a symlink during transition.
+The container image also keeps a `heron-ops` symlink to the `fenward` binary for one release after the rename. The old `steadyhelm` alias has been removed.
 
 ## MCP client
 
 ```json
 {
   "mcpServers": {
-    "heron-ops": {
-      "command": "heron-ops",
+    "fenward": {
+      "command": "fenward",
       "args": ["--mode=readonly", "--transport=stdio"]
     }
   }
@@ -63,13 +63,13 @@ Legacy binary name `steadyhelm` remains a symlink during transition.
 ## Metrics
 
 With `--transport=http`, Prometheus metrics are served on `GET /metrics` next to `/mcp`.
-In stdio mode they are off unless you set `--metrics-addr=127.0.0.1:9090` (or `HERON_OPS_METRICS_ADDR`).
+In stdio mode they are off unless you set `--metrics-addr=127.0.0.1:9090` (or `FENWARD_METRICS_ADDR`).
 See [docs/metrics.md](docs/metrics.md) for every metric, its labels and example PromQL, and
 [deploy/grafana](deploy/grafana/) for the Grafana dashboard.
 
 ## Try the flock
 
-Public Starling Lite (includes Heron Ops tools):  
+Public Starling Lite (includes Fenward tools):  
 https://mcp.warbleoss.org
 
 ## Development
@@ -85,11 +85,23 @@ It fails if total statement coverage drops below 80% and uploads `coverage.out` 
 Pushing a `v*` tag runs `.github/workflows/release.yml`, which tests, builds binaries for Linux, macOS and
 Windows (amd64/arm64), and publishes a GitHub release with `checksums.txt`.
 
+## Renamed from Heron Ops
+
+| What | Before | After |
+|---|---|---|
+| Repository | `warbletech/heron-ops` | `warbletech/fenward` (old URLs redirect) |
+| Go module | `github.com/warbletech/heron-ops` | `github.com/warbletech/fenward` |
+| Binary / CLI | `heron-ops` (alias `steadyhelm`) | `fenward` (image keeps a `heron-ops` symlink for one release) |
+| MCP server name | `heron-ops` | `fenward` |
+| Prometheus metrics | `heron_ops_*` | `fenward_*` (update dashboards and alerts) |
+| Environment variable | `HERON_OPS_METRICS_ADDR` | `FENWARD_METRICS_ADDR` |
+| Grafana dashboard | `deploy/grafana/heron-ops-dashboard.json` | `deploy/grafana/fenward-dashboard.json` |
+
+MCP tool names (`list_pods`, `cluster_summary`, …), flags and the HTTP `/mcp` endpoint are unchanged.
+
 ## Foundation
 
-A CNCF Sandbox application covering Heron Ops and ShrikeOps was submitted on 4 December 2026:
-
-https://github.com/cncf/sandbox/issues/561
+A CNCF Sandbox application was first submitted on 4 December 2026 under the old names Heron Ops and ShrikeOps (https://github.com/cncf/sandbox/issues/561). After the rename it was refiled as **Fenward and Thornward**: https://github.com/cncf/sandbox/issues/564. Fenward and Thornward are not CNCF projects, and nothing has been donated or accepted.
 
 This is **not** a CNCF project. The TOC has not voted to accept it, and no Contribution Agreement has been signed. Do not describe it as donated, contributed, or hosted by the CNCF.
 

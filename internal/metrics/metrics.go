@@ -1,4 +1,4 @@
-// Package metrics defines the Prometheus metrics exported by heron-ops.
+// Package metrics defines the Prometheus metrics exported by fenward.
 //
 // Metrics are registered on a caller-supplied registry rather than the global
 // default one, so embedders and tests stay isolated from each other. Every
@@ -16,8 +16,8 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
-// Namespace is the prefix of every heron-ops metric name.
-const Namespace = "heron_ops"
+// Namespace is the prefix of every fenward metric name.
+const Namespace = "fenward"
 
 // Label values used for the result label.
 const (
@@ -41,7 +41,7 @@ const (
 // durationBuckets covers fast in-memory calls up to slow log fetches.
 var durationBuckets = []float64{.005, .01, .025, .05, .1, .25, .5, 1, 2.5, 5, 10, 30}
 
-// Metrics holds the heron-ops collectors.
+// Metrics holds the fenward collectors.
 type Metrics struct {
 	gatherer prometheus.Gatherer
 
@@ -55,7 +55,7 @@ type Metrics struct {
 }
 
 // NewRegistry returns a fresh registry with the Go runtime and process
-// collectors already registered, as used by the heron-ops binary.
+// collectors already registered, as used by the fenward binary.
 func NewRegistry() *prometheus.Registry {
 	reg := prometheus.NewRegistry()
 	reg.MustRegister(
@@ -65,7 +65,7 @@ func NewRegistry() *prometheus.Registry {
 	return reg
 }
 
-// New creates the heron-ops metrics and registers them on reg. If reg also
+// New creates the fenward metrics and registers them on reg. If reg also
 // implements prometheus.Gatherer (a *prometheus.Registry does), Handler serves
 // its contents.
 func New(reg prometheus.Registerer) (*Metrics, error) {
@@ -76,7 +76,7 @@ func New(reg prometheus.Registerer) (*Metrics, error) {
 		buildInfo: prometheus.NewGaugeVec(prometheus.GaugeOpts{
 			Namespace: Namespace,
 			Name:      NameBuildInfo,
-			Help:      "Always 1; labels carry the heron-ops version and server mode.",
+			Help:      "Always 1; labels carry the fenward version and server mode.",
 		}, []string{"version", "mode"}),
 		toolCalls: prometheus.NewCounterVec(prometheus.CounterOpts{
 			Namespace: Namespace,
@@ -103,7 +103,7 @@ func New(reg prometheus.Registerer) (*Metrics, error) {
 		k8sRequests: prometheus.NewCounterVec(prometheus.CounterOpts{
 			Namespace: Namespace,
 			Name:      NameK8sRequestsTotal,
-			Help:      "Kubernetes API calls made by heron-ops, by verb, resource and result (success, error).",
+			Help:      "Kubernetes API calls made by fenward, by verb, resource and result (success, error).",
 		}, []string{"verb", "resource", "result"}),
 		k8sDuration: prometheus.NewHistogramVec(prometheus.HistogramOpts{
 			Namespace: Namespace,

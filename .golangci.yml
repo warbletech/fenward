@@ -42,7 +42,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/warbletech/heron-ops
+        - github.com/warbletech/fenward
 
 issues:
   max-issues-per-linter: 0

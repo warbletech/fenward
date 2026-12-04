@@ -1,4 +1,4 @@
-// Package mcpserver exposes Heron Ops (legacy: SteadyHelm) Kubernetes MCP
+// Package mcpserver exposes Fenward (formerly Fenward) Kubernetes MCP
 // server for embedding (e.g. Warble Army Starling Lite). Prefer this package
 // over importing internal/.
 package mcpserver
@@ -8,9 +8,9 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/warbletech/heron-ops/internal/config"
-	"github.com/warbletech/heron-ops/internal/mcp"
-	"github.com/warbletech/heron-ops/internal/metrics"
+	"github.com/warbletech/fenward/internal/config"
+	"github.com/warbletech/fenward/internal/mcp"
+	"github.com/warbletech/fenward/internal/metrics"
 )
 
 // Mode mirrors config.Mode for external callers.
@@ -21,7 +21,7 @@ const (
 	ModeReadWrite = config.ModeReadWrite
 )
 
-// Server is a SteadyHelm MCP server (cluster tools).
+// Server is a Fenward MCP server (cluster tools).
 type Server struct {
 	inner *mcp.Server
 	mode  Mode
@@ -32,7 +32,7 @@ type Options struct {
 	Kubeconfig string
 	Namespace  string
 	Mode       string // "readonly" | "readwrite"
-	// MetricsRegisterer, when set, receives the heron_ops_* tool and
+	// MetricsRegisterer, when set, receives the fenward_* tool and
 	// Kubernetes API metrics (see docs/metrics.md). Nil disables metrics.
 	MetricsRegisterer prometheus.Registerer
 }
@@ -59,7 +59,7 @@ func New(opts Options) (*Server, error) {
 	return &Server{inner: inner, mode: cfg.Mode}, nil
 }
 
-// CallTool invokes a SteadyHelm tool by name.
+// CallTool invokes a Fenward tool by name.
 func (s *Server) CallTool(ctx context.Context, name string, args map[string]any) (text string, isError bool) {
 	res := s.inner.CallTool(ctx, name, args)
 	var b stringsBuilder
@@ -74,7 +74,7 @@ func (s *Server) CallTool(ctx context.Context, name string, args map[string]any)
 // Mode returns the effective mode.
 func (s *Server) Mode() Mode { return s.mode }
 
-// IsClusterTool reports whether name is handled by SteadyHelm.
+// IsClusterTool reports whether name is handled by Fenward.
 func IsClusterTool(name string) bool {
 	switch name {
 	case "list_namespaces", "list_pods", "get_pod", "get_pod_logs",
