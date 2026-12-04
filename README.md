@@ -85,6 +85,14 @@ It fails if total statement coverage drops below 80% and uploads `coverage.out` 
 Pushing a `v*` tag runs `.github/workflows/release.yml`, which tests, builds binaries for Linux, macOS and
 Windows (amd64/arm64), and publishes a GitHub release with `checksums.txt`.
 
+## Foundation
+
+A CNCF Sandbox application covering Heron Ops and ShrikeOps was submitted on 4 December 2026:
+
+https://github.com/cncf/sandbox/issues/561
+
+This is **not** a CNCF project. The TOC has not voted to accept it, and no Contribution Agreement has been signed. Do not describe it as donated, contributed, or hosted by the CNCF.
+
 ## License
 
 Apache 2.0 — see [LICENSE](LICENSE).
